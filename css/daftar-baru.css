@@ -1,0 +1,55 @@
+/* ==============================================================
+   Formulir Pendaftaran Pelatihan (daftar.html) — gaya mengikuti AK-1:
+   bar menu, langkah bertahap (wizard), bilah Lanjut/Kembali, footer.
+   Dimuat SETELAH style.css. Warna tetap ungu (identitas Pelatihan).
+   ============================================================== */
+
+/* ---- bar menu (seperti "Mode saat ini ... Menu Layanan" di AK-1) ---- */
+.pl-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:16px 0 0;padding:12px 16px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.pl-bar-label{font-size:13.5px;color:var(--ink-soft)}
+.pl-bar-label strong{color:var(--ungu-deep);font-size:15px}
+.pl-bar-link{font-weight:700;font-size:13.5px;color:var(--ungu);text-decoration:none;padding:8px 14px;border-radius:999px;
+  border:1.5px solid var(--ungu-line);background:var(--ungu-soft);white-space:nowrap}
+.pl-bar-link:hover{background:#fff;box-shadow:0 4px 12px rgba(59,7,100,.15)}
+
+/* ---- penunjuk langkah ---- */
+.pl-steps{list-style:none;margin:14px 0 0;padding:14px 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+  background:rgba(255,255,255,.88);border-radius:16px;border:1px solid var(--line);position:relative}
+.pl-steps li{position:relative;text-align:center}
+.pl-steps li:not(:last-child)::after{content:"";position:absolute;top:17px;left:calc(50% + 20px);right:calc(-50% + 20px);height:2px;background:var(--line)}
+.pl-step{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:2px 0;-webkit-tap-highlight-color:transparent}
+.pl-step:focus-visible{outline:3px solid var(--ungu-terang);outline-offset:2px;border-radius:10px}
+.pl-dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 14px 'Space Grotesk','Inter',sans-serif;
+  background:#fff;border:2px solid var(--ungu-line);color:var(--ink-soft);position:relative;z-index:1;transition:all .25s}
+.pl-nm{font-size:11.5px;font-weight:700;color:var(--ink-soft);line-height:1.2;max-width:84px}
+.pl-step.selesai .pl-dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.pl-step.aktif .pl-dot{background:linear-gradient(135deg,var(--ungu-deep),var(--ungu));border-color:transparent;color:#fff;box-shadow:0 0 0 4px rgba(124,58,237,.2)}
+.pl-step.aktif .pl-nm{color:var(--ungu-deep)}
+
+/* ---- wizard ---- */
+.wiz .wiz-hidden{display:none !important}
+.wiz .wiz-masuk{animation:wizMasuk .35s ease both}
+@keyframes wizMasuk{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wiz-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;bottom:0;z-index:25;margin:-6px -4px 14px;padding:12px 14px;
+  background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:16px;box-shadow:0 -4px 22px rgba(59,7,100,.14)}
+.wiz-nav::before{content:"";position:absolute;left:14px;top:-1px;height:3px;width:calc(var(--wiz-pct,25%) - 28px);
+  background:linear-gradient(90deg,var(--ungu-terang),var(--ungu));border-radius:3px;transition:width .4s ease}
+.wiz-info{flex:1;text-align:center;font-size:12px;font-weight:600;color:var(--ink-soft)}
+.wiz-btn{font:inherit;font-weight:700;font-size:14.5px;padding:13px 22px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ungu-deep);
+  cursor:pointer;transition:transform .15s,box-shadow .2s,filter .2s;min-height:46px}
+.wiz-btn:hover{box-shadow:0 4px 14px rgba(59,7,100,.14)}
+.wiz-btn:active{transform:scale(.97)}
+.wiz-btn:focus-visible{outline:3px solid rgba(192,132,252,.6);outline-offset:2px}
+.wiz-btn.lanjut{background:linear-gradient(135deg,var(--ungu-deep),var(--ungu));color:#fff;border-color:transparent}
+.wiz-btn.lanjut:hover{filter:brightness(1.1)}
+@media (max-width:480px){.wiz-btn{padding:13px 16px;font-size:14px}}
+/* tombol melayang naik agar tidak menutupi bilah */
+body.wiz-bar .fab-wrap{bottom:calc(22px + 76px)}
+body.wiz-bar .tombol-suara{bottom:calc(22px + 76px)}
+@media (prefers-reduced-motion:reduce){.wiz .wiz-masuk{animation:none}}
+
+
+/* panel status samping hanya di layar lebar agar tidak menimpa formulir */
+@media (max-width:1399px){.sidebar-status{display:none}}
