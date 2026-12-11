@@ -60,6 +60,7 @@ async function prosesKirimForm() {
       });
       Object.keys(compressedFileStore).forEach(k => delete compressedFileStore[k]);
       perbaruiTampilanSiapKerja();
+      if (typeof wizReset === 'function') wizReset();
       await muatDaftarPelatihan();
     } else if (result.status === 'duplicate') {
       toast('error', 'NIK sudah terdaftar', result.message, 8000);
