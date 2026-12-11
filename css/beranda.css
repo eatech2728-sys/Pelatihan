@@ -1,0 +1,170 @@
+/* ==============================================================
+   Beranda (index.html): Menu Layanan sebagai halaman utama
+   Latar: gradasi laut + gelombang tipis (statis, hanya CSS).
+   Dimuat setelah base.css. Daftar layanan ada di js/layanan-data.js.
+   ============================================================== */
+body.beranda{
+  --bd-bg1:#F7FBFE; --bd-bg2:#EAF3FA; --bd-surf:#fff; --bd-ink:#0B2540; --bd-mut:#52687C; --bd-line:#D5E1EB;
+  --bd-ic:#E3EEF8; --bd-icc:#0A5FA8; --lt1:#0FA3B1; --lt2:#0A5FA8; --lt3:#0FA3B1;
+  background:
+    radial-gradient(900px 420px at 90% -8%,rgba(15,163,177,.20),transparent 70%),
+    radial-gradient(700px 380px at -8% 16%,rgba(10,95,168,.12),transparent 70%),
+    linear-gradient(180deg,var(--bd-bg1) 0%,var(--bd-bg2) 100%) fixed;
+  background-color:var(--bd-bg2);
+}
+@supports (background:color-mix(in srgb,red 10%,transparent)){
+  body.beranda{background:
+    radial-gradient(900px 420px at 90% -8%,color-mix(in srgb,var(--lt1) 20%,transparent),transparent 70%),
+    radial-gradient(700px 380px at -8% 16%,color-mix(in srgb,var(--lt2) 12%,transparent),transparent 70%),
+    linear-gradient(180deg,var(--bd-bg1) 0%,var(--bd-bg2) 100%) fixed;background-color:var(--bd-bg2)}
+}
+/* gambar latar blur milik formulir tidak dipakai di beranda; ganti dengan dua gelombang */
+body.beranda::before,body.beranda::after{content:"";position:fixed;left:0;right:0;bottom:0;pointer-events:none;z-index:0;
+  inset:auto 0 0 0;filter:none;transform:none;background-image:none;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+body.beranda::before{height:130px;background:var(--lt2);opacity:.10;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60Q150 20 300 60T600 60T900 60T1200 60V120H0Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60Q150 20 300 60T600 60T900 60T1200 60V120H0Z'/%3E%3C/svg%3E")}
+body.beranda::after{height:95px;background:var(--lt3);opacity:.13;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 70Q150 105 300 70T600 70T900 70T1200 70V120H0Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 70Q150 105 300 70T600 70T900 70T1200 70V120H0Z'/%3E%3C/svg%3E")}
+body.beranda .topbar,body.beranda .letterhead-block,body.beranda .letterhead-rule,body.beranda .bd-wrap,body.beranda .site-footer{position:relative;z-index:1}
+
+.bd-wrap{max-width:1080px;margin:0 auto;padding:26px 16px 64px}
+.bd-judul{font-family:'Space Grotesk','Inter',sans-serif;font-size:clamp(26px,4.6vw,34px);line-height:1.15;margin:0 0 6px;color:var(--bd-ink);letter-spacing:-.01em}
+.bd-sub{margin:0 0 20px;color:var(--bd-mut);font-size:15px}
+.bd-label{margin:26px 0 10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--bd-mut);font-family:'Inter',sans-serif}
+.bd-grup{display:grid;gap:12px}
+.bd-utama{grid-template-columns:1fr}
+.bd-lain{grid-template-columns:repeat(2,1fr)}
+
+.bd-tile{display:flex;flex-direction:column;gap:8px;padding:16px;min-height:112px;border-radius:18px;text-decoration:none;color:var(--bd-ink);
+  background:var(--bd-surf);border:1px solid var(--bd-line);box-shadow:0 1px 2px rgba(16,36,58,.06);cursor:pointer;
+  transition:transform .15s,box-shadow .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+.bd-tile:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,36,58,.12);border-color:#9CC4EA}
+.bd-tile:active{transform:scale(.98)}
+.bd-tile:focus-visible{outline:3px solid #F2A93B;outline-offset:2px}
+.bd-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--bd-ic);color:var(--bd-icc)}
+.bd-ic svg{width:24px;height:24px}
+.bd-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bd-t{font-size:15px;font-weight:800;line-height:1.25;font-family:'Inter',sans-serif}
+.bd-s{font-size:12px;line-height:1.4;color:var(--bd-mut)}
+.bd-badge{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--bd-ic);color:var(--bd-icc);font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
+.bd-badge.bd-baru{background:#FFE9B8;color:#6B4400}
+.bd-segera{opacity:.6;cursor:default}.bd-segera:hover{transform:none;box-shadow:0 1px 2px rgba(16,36,58,.06);border-color:var(--bd-line)}
+
+/* layanan utama: besar dan berwarna */
+.bd-tile.bd-biru{background:linear-gradient(140deg,#0A2E52,#0A5FA8);border:0;color:#fff}
+.bd-tile.bd-ungu{background:linear-gradient(140deg,#3B0764,#6D28A8);border:0;color:#fff}
+.bd-tile.bd-teal{background:linear-gradient(140deg,#0B6E7A,#0FA3B1);border:0;color:#fff}
+.bd-biru .bd-ic,.bd-teal .bd-ic,.bd-ungu .bd-ic{background:rgba(255,255,255,.2);color:#fff}
+.bd-ungu .bd-s{color:#E9D8F8}.bd-biru .bd-s{color:#D3E6F8}.bd-teal .bd-s{color:#D8F4F6}
+@media (max-width:699px){
+  .bd-utama .bd-tile{flex-direction:row;align-items:center;gap:14px;min-height:88px}
+}
+@media (min-width:700px){
+  .bd-wrap{padding:32px 28px 72px}
+  .bd-utama{grid-template-columns:1fr 1fr;gap:16px}
+  .bd-lain{grid-template-columns:repeat(4,1fr);gap:16px}
+  .bd-utama .bd-tile{min-height:150px;padding:22px}
+  .bd-utama .bd-t{font-size:19px}.bd-utama .bd-s{font-size:13.5px}
+  .bd-utama .bd-ic{width:54px;height:54px}
+}
+
+@media (prefers-color-scheme:dark){
+  body.beranda{--bd-bg1:#07131D;--bd-bg2:#06111A;--bd-surf:#0E1C2A;--bd-ink:#E8F0F8;--bd-mut:#98A9BA;--bd-line:#1D3042;--bd-ic:#12304A;--bd-icc:#7FBDF0;
+    background:
+      radial-gradient(900px 420px at 90% -8%,rgba(15,163,177,.18),transparent 70%),
+      radial-gradient(700px 380px at -8% 16%,rgba(10,95,168,.22),transparent 70%),
+      linear-gradient(180deg,var(--bd-bg1) 0%,var(--bd-bg2) 100%) fixed;background-color:var(--bd-bg2)}
+  @supports (background:color-mix(in srgb,red 10%,transparent)){
+    body.beranda{background:
+      radial-gradient(900px 420px at 90% -8%,color-mix(in srgb,var(--lt1) 18%,transparent),transparent 70%),
+      radial-gradient(700px 380px at -8% 16%,color-mix(in srgb,var(--lt2) 22%,transparent),transparent 70%),
+      linear-gradient(180deg,var(--bd-bg1) 0%,var(--bd-bg2) 100%) fixed;background-color:var(--bd-bg2)}
+  }
+  body.beranda::before{opacity:.22}body.beranda::after{opacity:.2}
+  .bd-tile:hover{border-color:#2D5F8C}
+  .bd-badge.bd-baru{background:#4A3A0E;color:#F3DFA2}
+}
+@media (prefers-reduced-motion:reduce){.bd-tile{transition:none}.bd-tile:hover{transform:none}}
+
+/* ikon WhatsApp tetap hijau */
+.bd-tile .bd-ic.bd-ic-whatsapp{background:#e3f8ea;color:#25D366}
+@media (prefers-color-scheme:dark){.bd-tile .bd-ic.bd-ic-whatsapp{background:rgba(37,211,102,.18);color:#25D366}}
+
+/* tautan naik ke portal bidang (di ak1.html) */
+.bd-up{display:inline-block;margin:0 0 14px;font-size:14px;font-weight:700;color:var(--bd-icc);text-decoration:none}
+.bd-up:hover{text-decoration:underline}
+.bd-tile.bd-segera.bd-teal,.bd-tile.bd-segera.bd-biru,.bd-tile.bd-segera.bd-ungu{background:linear-gradient(140deg,#5B7285,#7E96A8);opacity:.8}
+
+/* ===== Percantik: hero, ubin berlapis, animasi masuk ===== */
+.bd-hero{position:relative;overflow:hidden;border-radius:26px;margin:0 0 22px;min-height:190px;padding:26px 22px 30px;
+  background:linear-gradient(135deg,#06223F 0%,#0A4A7C 55%,#0B7A8F 100%);color:#fff;
+  box-shadow:0 14px 34px rgba(6,34,63,.28),inset 0 0 0 1px rgba(255,255,255,.08)}
+.bd-scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bd-hero-tx{position:relative;max-width:560px}
+.bd-eyebrow{margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#FFD866}
+.bd-hero .bd-judul{color:#fff;font-size:clamp(26px,5.4vw,40px);margin:0 0 8px;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.bd-hero .bd-sub{color:#D6E8F7;margin:0;font-size:15px}
+.bd-boat{animation:bdApung 5s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes bdApung{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+
+.bd-utama .bd-tile{position:relative;overflow:hidden;box-shadow:0 8px 22px rgba(6,34,63,.18)}
+.bd-utama .bd-tile:hover{box-shadow:0 14px 30px rgba(6,34,63,.28);border-color:transparent}
+.bd-wm{position:absolute;right:-14px;bottom:-18px;width:120px;height:120px;opacity:.13;color:#fff;pointer-events:none;transform:rotate(-8deg)}
+.bd-wm svg{width:100%;height:100%}
+.bd-go{position:absolute;right:14px;top:14px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.18);color:#fff;font-size:16px;font-weight:800;transition:transform .2s,background .2s}
+.bd-utama .bd-tile:hover .bd-go{transform:translateX(3px);background:rgba(255,255,255,.3)}
+.bd-segera .bd-go{display:none}
+.bd-utama .bd-tx{padding-right:34px}
+.bd-lain .bd-tile{box-shadow:0 2px 8px rgba(16,36,58,.07)}
+.bd-label{display:flex;align-items:center;gap:10px}
+.bd-label::after{content:"";flex:1;height:1px;background:var(--bd-line)}
+
+@keyframes bdMasuk{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bd-hero{animation:bdMasuk .5s ease-out both}
+.bd-tile{animation:bdMasuk .5s ease-out both}
+.bd-grup .bd-tile:nth-child(1){animation-delay:.12s}.bd-grup .bd-tile:nth-child(2){animation-delay:.2s}
+.bd-grup .bd-tile:nth-child(3){animation-delay:.28s}.bd-grup .bd-tile:nth-child(4){animation-delay:.36s}
+@media (prefers-reduced-motion:reduce){.bd-hero,.bd-tile,.bd-boat{animation:none}}
+@media (min-width:700px){
+  .bd-hero{min-height:230px;padding:40px 40px 44px;margin-bottom:28px}
+  .bd-utama{grid-template-columns:repeat(3,1fr)}
+  .bd-wm{width:150px;height:150px}
+}
+@media (max-width:699px){.bd-deco{display:none}.bd-hero{min-height:200px}}
+
+/* ===== Tema UNGU untuk menu Pelatihan (menimpa warna biru di atas) ===== */
+body.beranda{
+  --bd-bg1:#FBF8FF; --bd-bg2:#F1E9FB; --bd-ink:#241432; --bd-mut:#6B5B76; --bd-line:#E2D2FA;
+  --bd-ic:#F3E8FF; --bd-icc:#7C3AED; --lt1:#C084FC; --lt2:#7C3AED; --lt3:#DB2777;
+  background:
+    radial-gradient(900px 420px at 90% -8%,rgba(192,132,252,.28),transparent 70%),
+    radial-gradient(700px 380px at -8% 16%,rgba(124,58,237,.14),transparent 70%),
+    linear-gradient(180deg,#FBF8FF 0%,#F1E9FB 100%) fixed;
+  background-color:#F1E9FB;
+}
+@supports (background:color-mix(in srgb,red 10%,transparent)){
+  body.beranda{background:
+    radial-gradient(900px 420px at 90% -8%,color-mix(in srgb,var(--lt1) 26%,transparent),transparent 70%),
+    radial-gradient(700px 380px at -8% 16%,color-mix(in srgb,var(--lt2) 14%,transparent),transparent 70%),
+    linear-gradient(180deg,var(--bd-bg1) 0%,var(--bd-bg2) 100%) fixed;background-color:var(--bd-bg2)}
+}
+.bd-tile:hover{border-color:#C9A8F5}
+.bd-hero{background:linear-gradient(135deg,#2A0A4E 0%,#5B21B6 55%,#9333EA 100%);box-shadow:0 14px 34px rgba(59,7,100,.30),inset 0 0 0 1px rgba(255,255,255,.1)}
+.bd-hero .bd-sub{color:#E9D8F8}
+.bd-eyebrow{color:#FFD866}
+
+/* kepala halaman (logo instansi) & tautan naik */
+.bp-head{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:12px 16px;border-radius:18px;background:#fff;border:1px solid var(--bd-line);box-shadow:0 2px 8px rgba(59,7,100,.08)}
+.bp-head img{width:54px;height:54px;object-fit:contain;flex:none}
+.bp-head b{display:block;font-size:11.5px;letter-spacing:.06em;color:#3B0764}
+.bp-head span{display:block;font-size:12.5px;line-height:1.3;color:var(--bd-mut);margin-top:2px}
+
+/* lencana status pendaftaran di banner */
+.bd-pill{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28)}
+.bd-pill::before{content:"";width:9px;height:9px;border-radius:50%;background:#C4B5D6}
+.bd-pill.buka::before{background:#34D399;box-shadow:0 0 0 4px rgba(52,211,153,.25)}
+.bd-pill.tutup::before{background:#FBBF24}
