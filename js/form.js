@@ -59,6 +59,7 @@ function validasiSemuaField(form) {
   });
 
   if (fieldPertamaError) {
+    if (typeof wizBukaSeksiDari_ === 'function') wizBukaSeksiDari_(fieldPertamaError);   // buka langkah wizard yang memuat kolom ini
     const sec = fieldPertamaError.closest('.form-section');
     if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(() => fieldPertamaError.focus({ preventScroll: true }), 350);
