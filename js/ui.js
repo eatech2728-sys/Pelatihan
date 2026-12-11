@@ -25,7 +25,8 @@ document.addEventListener('click', (e) => {
   }
 });
 
-document.getElementById('modalSyaratAlur').addEventListener('click', (e) => {
+const _modalSyarat = document.getElementById('modalSyaratAlur');
+if (_modalSyarat) _modalSyarat.addEventListener('click', (e) => {
   if (e.target.id === 'modalSyaratAlur') tutupModalSyaratAlur();
 });
 
