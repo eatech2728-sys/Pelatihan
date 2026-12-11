@@ -18,7 +18,7 @@ window.LAYANAN = {
           href: 'daftar.html', ikon: 'kerja', warna: 'ungu' }
       ] },
       { id: 'lain', judul: 'Layanan lainnya', gaya: 'ubin', item: [
-        { id: 'syarat', judul: 'Syarat & Alur', ket: 'Dokumen dan langkah pendaftaran', href: 'daftar.html#syarat', ikon: 'dokumen' },
+        { id: 'syarat', judul: 'Syarat & Alur', ket: 'Dokumen dan langkah pendaftaran', href: 'syarat.html', ikon: 'dokumen' },
         { id: 'panitia', judul: 'Hubungi Panitia', ket: 'Tanya lewat WhatsApp', href: '#', ikon: 'whatsapp', luar: true, waPanitia: true }
         // Contoh layanan baru:
         // { id: 'jadwal', judul: 'Jadwal Pelatihan', ket: 'Kelas yang akan dibuka', href: 'jadwal.html', ikon: 'cari', baru: true },
