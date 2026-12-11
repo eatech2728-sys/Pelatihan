@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulir Pendaftaran Pelatihan</title>
+
+<!-- ===================================================================
+     PWA: supaya Chrome bisa menawarkan "Pasang Aplikasi" sebagai
+     pintasan di HP. Pastikan manifest.json, sw.js, icon-192.png, dan
+     icon-512.png ikut diupload satu folder dengan HTML ini.
+     =================================================================== -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3B0764">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css?v=20261011">
+<link rel="stylesheet" href="css/daftar-baru.css?v=20261212">
+<link rel="stylesheet" href="css/footer.css?v=20261212">
+</head>
+<body>
+
+<div class="splash" id="splashPembuka" role="dialog" aria-label="Ayo Daftar Pelatihan">
+  <i class="splash-ring"></i><i class="splash-ring"></i><i class="splash-ring"></i>
+  <div class="splash-bintang" id="splashBintang"></div>
+  <div class="splash-logo"><img src="logo-instansi.png" alt="" onerror="this.parentNode.style.display='none'"></div>
+  <p class="splash-tanya" id="splashTanya">Mau punya keahlian baru yang langsung siap pakai di dunia kerja?</p>
+  <h1 class="splash-judul"><span>Ayo</span><span>Daftar</span><span>Pelatihan</span></h1>
+  <p class="splash-aplikasi">di aplikasi kami!</p>
+  <div class="splash-sub">DINAS KOPERASI, UKM DAN TENAGA KERJA &bull; KAB. WAKATOBI</div>
+  <div class="splash-garis"></div>
+  <div class="splash-hint" id="splashHint">🔊 Ketuk layar untuk menyalakan suara</div>
+  <button type="button" class="splash-lewati" id="splashLewati">Lewati ›</button>
+</div>
+
+<button type="button" class="tombol-suara" id="tombolSuara" onclick="toggleSuara()" aria-label="Matikan suara notifikasi">🔊</button>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<aside class="sidebar-status" id="sidebarStatus">
+  <div class="sidebar-status-badge">
+    <span class="status-dot" id="statusDot"></span>
+    <span id="statusTeks">Memeriksa status pendaftaran…</span>
+  </div>
+
+  <div class="sidebar-status-section" id="sidebarKuotaWrap" style="display:none;">
+    <h4>Pelatihan Tersedia</h4>
+    <div class="sidebar-kuota-info"><strong id="sidebarJumlahPelatihan">0</strong> <span>kelas dibuka</span></div>
+  </div>
+
+  <div class="sidebar-status-section">
+    <h4>Alur Singkat</h4>
+    <ol>
+      <li>Pilih pelatihan</li>
+      <li>Isi data diri & unggah berkas</li>
+      <li>Kirim formulir</li>
+      <li>Verifikasi oleh panitia</li>
+    </ol>
+  </div>
+
+  <div class="sidebar-status-section">
+    <h4>Syarat Utama</h4>
+    <ul>
+      <li>KTP &amp; Ijazah terakhir</li>
+      <li>Data diri sesuai KTP</li>
+      <li>Akun SIAPkerja (disarankan)</li>
+    </ul>
+  </div>
+
+  <div class="sidebar-status-section">
+    <h4>Butuh Bantuan?</h4>
+    <p>Hubungi panitia via WhatsApp di <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" data-wa-panitia data-wa-teks>0812-3456-7890</a> (Senin–Jumat, 08.00–16.00 WITA).</p>
+  </div>
+</aside>
+
+<div class="wrap">
+  <div class="letterhead">
+    <div class="letterhead-instansi">
+      <img src="logo-instansi.png" alt="Logo Pemerintah Kabupaten Wakatobi" class="logo-instansi" onerror="this.style.display='none'">
+      <div class="instansi-text">
+        <p class="instansi-baris1">PEMERINTAH KABUPATEN WAKATOBI</p>
+        <p class="instansi-baris2">DINAS KOPERASI, USAHA KECIL MENENGAH DAN TENAGA KERJA</p>
+      </div>
+    </div>
+    <h1>Pendaftaran Peserta Pelatihan</h1>
+    <p>Lengkapi seluruh data di bawah ini dan unggah dokumen yang diminta.</p>
+  </div>
+
+  <div class="pl-bar">
+    <span class="pl-bar-label">Layanan: <strong>Pendaftaran Pelatihan</strong></span>
+    <a class="pl-bar-link" href="index.html">&larr; Menu Pelatihan</a>
+  </div>
+
+  <ol class="pl-steps" id="plSteps" aria-label="Langkah pendaftaran">
+    <li><button type="button" class="pl-step" data-ke="0"><span class="pl-dot">1</span><span class="pl-nm">Pelatihan</span></button></li>
+    <li><button type="button" class="pl-step" data-ke="1"><span class="pl-dot">2</span><span class="pl-nm">Data Diri</span></button></li>
+    <li><button type="button" class="pl-step" data-ke="2"><span class="pl-dot">3</span><span class="pl-nm">Pendidikan &amp; Kerja</span></button></li>
+    <li><button type="button" class="pl-step" data-ke="3"><span class="pl-dot">4</span><span class="pl-nm">Kontak &amp; Kirim</span></button></li>
+  </ol>
+
+  <form id="formPelatihan" onsubmit="handleSubmitClick(event)" novalidate style="margin-top:22px;">
+
+    <div class="wiz-step" data-wiz="0">
+    <div class="form-section">
+      <div class="sec-head">
+        <span class="sec-num">1</span>
+        <div>
+          <h2 class="sec-title">Pilihan Pelatihan</h2>
+          <p class="sec-hint">Pilih salah satu pelatihan yang ingin Anda ikuti.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label>Pelatihan yang Dituju <span class="req">*</span></label>
+        <select id="pelatihan" required>
+          <option value="" disabled selected>-- Memuat daftar pelatihan... --</option>
+        </select>
+        <p class="pilihan-kosong-note" id="pilihanKosongNote">Belum ada pelatihan yang sedang dibuka saat ini. Silakan hubungi panitia atau coba lagi nanti.</p>
+      </div>
+    </div>
+
+    </div>
+
+    <div class="wiz-step" data-wiz="1">
+    <div class="form-section">
+      <div class="sec-head">
+        <span class="sec-num">2</span>
+        <div>
+          <h2 class="sec-title">Data Diri Sesuai KTP</h2>
+          <p class="sec-hint">Pastikan penulisan nama dan nomor identitas sudah benar.</p>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-bottom:16px;">
+        <div class="field" style="margin-bottom:0;">
+          <label>NIK (Nomor Induk Kependudukan) <span class="req">*</span></label>
+          <input type="text" id="nik" placeholder="16 Digit Angka NIK" required>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Upload Foto KTP <span class="req">*</span> <span style="color:var(--ink-soft); font-weight:400; font-size:11px;">(Maks 3MB)</span></label>
+          <div class="file-drop" id="drop_ktp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+            <span class="file-name" data-default="Pilih berkas...">Pilih berkas...</span>
+            <input type="file" id="file_ktp" accept="image/*" onchange="handleFile(this,'drop_ktp')" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Nama Lengkap Sesuai KTP <span class="req">*</span></label>
+        <input type="text" id="nama" placeholder="Nama Lengkap Tanpa Singkatan" required>
+      </div>
+
+      <div class="grid2" style="margin-bottom:16px;">
+        <div class="field" style="margin-bottom:0;">
+          <label>Tempat Lahir <span class="req">*</span></label>
+          <input type="text" id="tempat_lahir" placeholder="Contoh: Wangi-Wangi" required>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Tanggal Lahir <span class="req">*</span> <span style="color:var(--ink-soft); font-weight:400; font-size:11px;">(usia 18–55 tahun)</span></label>
+          <input type="date" id="tanggal_lahir" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Alamat Lengkap <span class="req">*</span></label>
+        <textarea id="alamat" placeholder="Contoh: Jl. Jendral Ahmad Yani No.08 RT/RW 000/000 Kelurahan Wanci, Kecamatan Wangi-Wangi" required></textarea>
+      </div>
+    </div>
+
+    </div>
+
+    <div class="wiz-step" data-wiz="2">
+    <div class="form-section">
+      <div class="sec-head">
+        <span class="sec-num">3</span>
+        <div>
+          <h2 class="sec-title">Pendidikan Terakhir</h2>
+          <p class="sec-hint">Pilih jenjang pendidikan formal terakhir yang Anda selesaikan.</p>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field" style="margin-bottom:0;">
+          <label>Pendidikan Terakhir <span class="req">*</span></label>
+          <select id="pendidikan_terakhir" required>
+            <option value="" disabled selected>-- Pilih Pendidikan Terakhir --</option>
+            <option value="SD/Sederajat">SD/Sederajat</option>
+            <option value="SMP/Sederajat">SMP/Sederajat</option>
+            <option value="SMA/Sederajat">SMA/Sederajat</option>
+            <option value="D1/D2/D3">D1/D2/D3</option>
+            <option value="S1/D4">S1/D4</option>
+            <option value="S2">S2</option>
+            <option value="S3">S3</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Upload Ijazah Pendidikan Terakhir <span class="req">*</span> <span style="color:var(--ink-soft); font-weight:400; font-size:11px;">(Maks 3MB)</span></label>
+          <div class="file-drop" id="drop_ijazah">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+            <span class="file-name" data-default="Pilih berkas...">Pilih berkas...</span>
+            <input type="file" id="file_ijazah" accept="image/*,application/pdf" onchange="handleFile(this,'drop_ijazah')" required>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="sec-head">
+        <span class="sec-num">4</span>
+        <div>
+          <h2 class="sec-title">Pekerjaan &amp; Usaha</h2>
+          <p class="sec-hint">Pilih kondisi yang paling sesuai dengan Anda saat ini.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Status Pekerjaan Saat Ini <span class="req">*</span></label>
+        <select id="status_pekerjaan" required onchange="perbaruiTampilanUsaha()">
+          <option value="" disabled selected>-- Pilih Status Pekerjaan --</option>
+          <option value="Belum Bekerja / Sedang Mencari Kerja">Belum Bekerja / Sedang Mencari Kerja</option>
+          <option value="Bekerja (Karyawan/Pegawai)">Bekerja (Karyawan/Pegawai)</option>
+          <option value="Wirausaha / Punya Usaha Sendiri">Wirausaha / Punya Usaha Sendiri</option>
+          <option value="Pelajar/Mahasiswa">Pelajar/Mahasiswa</option>
+          <option value="Ibu Rumah Tangga">Ibu Rumah Tangga</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+      </div>
+
+      <div id="blokUsaha" style="display:none; margin-top:16px;">
+        <div class="grid2" style="margin-bottom:16px;">
+          <div class="field" style="margin-bottom:0;">
+            <label>Jenis Usaha</label>
+            <select id="jenis_usaha">
+              <option value="" selected>-- Pilih Jenis Usaha --</option>
+              <option value="Kuliner">Kuliner</option>
+              <option value="Perdagangan/Retail">Perdagangan/Retail</option>
+              <option value="Jasa">Jasa</option>
+              <option value="Pertanian/Perkebunan">Pertanian/Perkebunan</option>
+              <option value="Perikanan/Kelautan">Perikanan/Kelautan</option>
+              <option value="Kerajinan/Industri Kreatif">Kerajinan/Industri Kreatif</option>
+              <option value="Fashion/Tekstil">Fashion/Tekstil</option>
+              <option value="Teknologi/Digital">Teknologi/Digital</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Nama Usaha</label>
+            <input type="text" id="nama_usaha" placeholder="Nama usaha Anda">
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:0;">
+          <label>Posisi/Jabatan</label>
+          <input type="text" id="posisi_jabatan" placeholder="Contoh: Pemilik, Pengelola">
+        </div>
+      </div>
+    </div>
+
+    </div>
+
+    <div class="wiz-step" data-wiz="3">
+    <div class="form-section">
+      <div class="sec-head">
+        <span class="sec-num">5</span>
+        <div>
+          <h2 class="sec-title">Akun SIAPkerja</h2>
+          <p class="sec-hint">Disarankan sudah memiliki akun SIAPkerja dengan profil lengkap. Bagian ini boleh dikosongkan.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Apakah Anda sudah memiliki akun SIAPkerja dan profilnya sudah lengkap?</label>
+        <select id="status_akun_siap_kerja" onchange="perbaruiTampilanSiapKerja()">
+          <option value="" selected>-- Pilih Salah Satu --</option>
+          <option value="Sudah">Sudah, akun & profil saya sudah lengkap</option>
+          <option value="Belum">Belum punya akun / profil belum lengkap</option>
+        </select>
+      </div>
+
+      <div id="blokSudahSiapKerja" style="display:none; margin-top:16px;">
+        <div class="field" style="margin-bottom:0;">
+          <label>Upload Screenshot Profil SIAPkerja <span style="color:var(--ink-soft); font-weight:400; font-size:11px;">(Maks 3MB)</span></label>
+          <div class="file-drop" id="drop_siap_kerja">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+            <span class="file-name" data-default="Pilih berkas...">Pilih berkas...</span>
+            <input type="file" id="file_siap_kerja" accept="image/*" onchange="handleFile(this,'drop_siap_kerja')">
+          </div>
+        </div>
+      </div>
+
+      <div id="blokBelumSiapKerja" class="pilihan-kosong-note" style="margin-top:16px; border-color:#E0B060;">
+        Anda belum memiliki akun SIAPkerja atau profilnya belum lengkap. Sebaiknya lengkapi profil Anda di <a href="https://siapkerja.kemnaker.go.id" target="_blank" rel="noopener noreferrer" style="color:var(--blue); font-weight:700;">siapkerja.kemnaker.go.id</a> agar mudah mengikuti proses pelatihan dan penyaluran kerja. Anda tetap dapat melanjutkan pendaftaran ini.
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="sec-head">
+        <span class="sec-num">6</span>
+        <div>
+          <h2 class="sec-title">Kontak</h2>
+          <p class="sec-hint">Dipakai panitia untuk menghubungi Anda terkait jadwal pelatihan.</p>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-bottom:16px;">
+        <div class="field" style="margin-bottom:0;">
+          <label>No. HP / WhatsApp Aktif <span class="req">*</span></label>
+          <input type="tel" id="no_hp" placeholder="08xxxxxxxxxx" inputmode="tel" required>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Email Aktif <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="nama@email.com" required>
+        </div>
+      </div>
+
+      <div class="field checkbox-row" style="margin-bottom:14px;">
+        <input type="checkbox" id="konfirmasi_privasi" required>
+        <span>Saya menyetujui data pribadi yang saya isi (NIK, data diri, dan berkas yang diunggah) digunakan oleh panitia <b>khusus untuk keperluan pendaftaran dan pelaksanaan pelatihan ini</b>, sesuai dengan Undang-Undang Pelindungan Data Pribadi. <span class="req">*</span></span>
+      </div>
+
+      <div class="field checkbox-row" style="margin-bottom:0;">
+        <input type="checkbox" id="konfirmasi_tata_tertib" required>
+        <span>Saya bersedia mengikuti pelatihan selama waktu yang sudah ditentukan dan mengikuti tata tertib yang berlaku. <span class="req">*</span></span>
+      </div>
+    </div>
+
+    <div class="submit-wrap">
+      <button type="submit" id="submitBtn" class="stamp-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+        Kirim Pendaftaran
+      </button>
+      <p id="loadingText" class="loading-text">Sedang memproses & mengunggah berkas, mohon tidak menutup halaman…</p>
+    </div>
+    </div>
+
+  </form>
+</div>
+
+<div class="sukses-overlay" id="suksesOverlay">
+  <div class="sukses-card">
+    <div class="sukses-icon">
+      <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <circle class="lingkaran-isi" cx="30" cy="30" r="27"/>
+        <circle class="lingkaran-centang" cx="30" cy="30" r="26.4"/>
+        <path class="tanda-centang" d="M18 31l8 8 16-17"/>
+      </svg>
+    </div>
+    <h2>Pendaftaran Berhasil!</h2>
+    <p>Data Anda sudah tersimpan untuk pelatihan:</p>
+    <div class="sukses-pelatihan" id="suksesPelatihan">-</div>
+    <div class="sukses-kartu" id="suksesKartu" style="display:none;"></div>
+    <p>Panitia akan menghubungi Anda lewat No. HP/Email yang didaftarkan untuk informasi jadwal selanjutnya.</p>
+    <div class="sukses-wa-wrap" id="suksesWaWrap" style="display:none;">
+      <p class="sukses-wa-title">Yuk gabung ke grup WhatsApp kelas Anda:</p>
+      <div class="sukses-wa-list" id="suksesWaList"></div>
+    </div>
+    <button type="button" class="btn-tutup-sukses" onclick="tutupSukses()">Selesai</button>
+  </div>
+</div>
+
+<!-- ===================================================================
+     MENU MENGAMBANG: Kontak Admin & Syarat/Alur Pendaftaran
+     =================================================================== -->
+<div class="fab-wrap" id="fabWrap">
+  <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="fab-option" data-wa-panitia>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.9 11.9 0 0012.03 0C5.46 0 .16 5.3.16 11.86c0 2.09.55 4.13 1.6 5.93L0 24l6.4-1.68a11.86 11.86 0 005.63 1.43h.01c6.57 0 11.87-5.3 11.87-11.86 0-3.17-1.24-6.15-3.39-8.41zM12.04 21.5a9.6 9.6 0 01-4.9-1.34l-.35-.21-3.65.96.98-3.56-.23-.36a9.6 9.6 0 01-1.47-5.13c0-5.32 4.33-9.65 9.65-9.65 2.58 0 5 1 6.82 2.83a9.58 9.58 0 012.83 6.82c0 5.33-4.33 9.64-9.68 9.64zm5.3-7.23c-.29-.15-1.7-.84-1.97-.94-.26-.1-.46-.15-.65.14-.19.29-.75.94-.92 1.13-.17.19-.34.22-.63.07-.29-.15-1.22-.45-2.32-1.44-.86-.76-1.44-1.71-1.6-2-.17-.29-.02-.44.13-.59.13-.13.29-.34.44-.5.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.15-.65-1.58-.9-2.16-.24-.58-.48-.5-.65-.5h-.56c-.19 0-.5.07-.76.36-.26.29-1 1-1 2.42 0 1.43 1.02 2.81 1.17 3 .14.19 2 3.06 4.86 4.3.68.29 1.21.47 1.62.6.68.22 1.3.19 1.79.11.55-.08 1.7-.7 1.94-1.37.24-.68.24-1.26.17-1.37-.07-.12-.26-.19-.55-.34z"/></svg>
+    <span>Kontak Admin</span>
+  </a>
+  <button type="button" class="fab-option" onclick="bukaModalSyaratAlur()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M7.8 3h8.4a2 2 0 012 2v14l-3-2-3 2-3-2-3 2V5a2 2 0 012-2z"/></svg>
+    <span>Syarat &amp; Alur Pendaftaran</span>
+  </button>
+  <button type="button" class="fab-main" onclick="toggleFabMenu()" aria-label="Buka menu bantuan">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+</div>
+
+<div class="info-modal-overlay" id="modalSyaratAlur">
+  <div class="info-modal-card">
+    <button type="button" class="info-modal-close" onclick="tutupModalSyaratAlur()" aria-label="Tutup">&times;</button>
+    <h2>Syarat &amp; Alur Pendaftaran</h2>
+
+    <div class="info-modal-section">
+      <h4>Syarat Pendaftaran</h4>
+      <ul>
+        <li>KTP asli/foto jelas (untuk verifikasi data diri)</li>
+        <li>Ijazah pendidikan terakhir</li>
+        <li>Nomor HP/WhatsApp dan email aktif</li>
+        <li>Akun SIAPkerja yang sudah dibuat dan profilnya lengkap (disarankan, tidak wajib)</li>
+        <li>Bersedia mengikuti pelatihan sampai selesai sesuai jadwal dan tata tertib yang berlaku</li>
+      </ul>
+    </div>
+
+    <div class="info-modal-section">
+      <h4>Alur Pendaftaran</h4>
+      <ol>
+        <li>Pilih pelatihan yang ingin diikuti pada formulir</li>
+        <li>Lengkapi data diri sesuai KTP</li>
+        <li>Unggah berkas yang diminta (Foto KTP, Ijazah, serta Screenshot Profil SIAPkerja jika sudah punya)</li>
+        <li>Centang persetujuan data pribadi &amp; tata tertib pelatihan</li>
+        <li>Kirim formulir pendaftaran</li>
+        <li>Panitia akan memverifikasi berkas Anda</li>
+        <li>Panitia menghubungi Anda lewat No. HP/Email untuk info jadwal pelatihan</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Tentang Instansi</h4>
+      <p><strong>Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja</strong><br>Pemerintah Kabupaten Wakatobi</p>
+      <p>Jl. Poros Liya, Desa Liya One Melangka, Kecamatan Wangi-Wangi Selatan, Kabupaten Wakatobi, Sulawesi Tenggara</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Kontak Layanan</h4>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span><span data-wa-teks>0812-3456-7890</span> (WhatsApp Panitia)</span>
+      </div>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" stroke="none"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+        <span>dinkopukmnaker@wakatobikab.go.id</span>
+      </div>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span>Senin–Jumat, 08.00–16.00 WITA</span>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Ikuti Kami</h4>
+      <div class="footer-social">
+        <a href="#" id="ftWaLink" data-wa-panitia target="_blank" rel="noopener">🟢 WhatsApp Panitia</a>
+        <a href="https://instagram.com/dinkop_ukm_naker_wakatobi" target="_blank">📸 Instagram</a>
+        <a href="https://facebook.com/share/19CRYqovn4/?mibextid=wwXXlfr" target="_blank">🔵 Facebook</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; <span id="footerYear"></span> <strong>Dinas Koperasi, Usaha Kecil Menengah dan Tenaga Kerja Kabupaten Wakatobi</strong>. Seluruh hak cipta dilindungi.
+  </div>
+</footer>
+
+<div class="install-banner" id="installBanner">
+  <div class="install-banner-card">
+    <div class="install-banner-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+    </div>
+    <div class="install-banner-text">
+      <p class="judul">Pasang Aplikasi Pendaftaran Pelatihan</p>
+      <p>Supaya lebih cepat diakses lain kali, tanpa perlu buka browser dulu.</p>
+    </div>
+    <div class="install-banner-actions">
+      <button type="button" class="install-banner-btn utama" onclick="pasangAplikasi()">Pasang</button>
+      <button type="button" class="install-banner-btn tutup" onclick="tutupInstallBanner()" aria-label="Tutup">&times;</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js?v=20261011"></script>
+<script src="js/pelatihan.js?v=20261011"></script>
+<script src="js/pwa.js?v=20261011"></script>
+<script src="js/upload.js?v=20261011"></script>
+<script src="js/form.js?v=20261011"></script>
+<script src="js/usia.js?v=20261011"></script>
+<script src="js/kirim.js?v=20261011"></script>
+<script src="js/suara.js?v=20261011"></script>
+<script src="js/sukses.js?v=20261011"></script>
+<script src="js/ui.js?v=20261011"></script>
+<script src="js/wizard.js?v=20261212"></script>
+<script src="js/pembuka.js?v=20261011"></script>
+
+
+</body>
+</html>
