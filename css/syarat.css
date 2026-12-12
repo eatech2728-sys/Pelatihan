@@ -26,3 +26,32 @@
 .sy-btn{flex:1 1 220px;text-align:center;padding:14px 18px;border-radius:16px;font-weight:700;font-size:15px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#3B0764,#7C3AED);box-shadow:0 8px 20px rgba(91,33,182,.3)}
 .sy-btn.sy-wa{background:#fff;color:#15803D;border:1.5px solid #86EFAC;box-shadow:none}
 @media(max-width:520px){.sy-ringkas{grid-template-columns:1fr}.sy-ringkas div{display:flex;justify-content:space-between;align-items:center;gap:8px}.sy-ringkas b{margin:0;text-align:right}}
+
+/* ---- ilustrasi banner ---- */
+.sy-hero{position:relative;overflow:hidden}
+.sy-hero .bd-hero-tx{position:relative;z-index:1;max-width:62%}
+.sy-art{position:absolute;right:-6px;bottom:-4px;width:min(46%,230px);height:auto;pointer-events:none}
+.sy-kertas{animation:syAyun 5s ease-in-out infinite;transform-origin:118px 90px}
+.sy-kertas2{animation:syAyun 5s ease-in-out -1.6s infinite;transform-origin:138px 93px}
+.sy-cek-g{stroke-dasharray:44;stroke-dashoffset:44;animation:syGambar 1.1s .6s ease-out forwards}
+.sy-bintang{animation:syKedip 2.6s ease-in-out infinite}
+@keyframes syAyun{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+@keyframes syGambar{to{stroke-dashoffset:0}}
+@keyframes syKedip{0%,100%{opacity:1}50%{opacity:.35}}
+@media(max-width:520px){.sy-hero .bd-hero-tx{max-width:100%}.sy-art{width:38%;opacity:.55;right:-14px}}
+
+/* ---- ikon syarat ---- */
+.sy-ik{flex:none;width:34px;height:34px;padding:7px;border-radius:11px;background:#F3E8FF;color:#7C3AED}
+.sy-cek label{align-items:center}
+.sy-cek input:checked~.sy-ik{background:#E7F7EC;color:#16A34A}
+
+/* ---- animasi masuk (hanya bila JS aktif) ---- */
+.sy-anim .sy-rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease var(--d,0ms),transform .55s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+.sy-anim .sy-rv.sy-on{opacity:1;transform:none}
+.sy-alur li:not(:last-child)::before{transform-origin:top;transform:scaleY(0);transition:transform .7s ease calc(var(--d,0ms) + .25s)}
+.sy-alur li.sy-on:not(:last-child)::before{transform:scaleY(1)}
+.sy-alur .no{transition:transform .5s cubic-bezier(.3,1.6,.5,1) calc(var(--d,0ms) + .1s)}
+.sy-anim .sy-alur li.sy-rv:not(.sy-on) .no{transform:scale(.4)}
+@media(prefers-reduced-motion:reduce){.sy-kertas,.sy-kertas2,.sy-bintang{animation:none}.sy-cek-g{animation:none;stroke-dashoffset:0}}
+.sy-art{max-height:92%;width:auto;aspect-ratio:220/180;bottom:0}
+@media(max-width:520px){.sy-art{max-height:58%;right:-4px;opacity:.4}}
